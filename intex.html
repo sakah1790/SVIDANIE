@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Для Гели</title>
+<meta name="claude:search" content="Романтичный мини-сайт с приглашением на свидание. Шаги: признание, вопрос «пойдёшь со мной?» с убегающей кнопкой «Нет», выбор типа свидания и места, контакт и итоговая карточка. Розовый, нежный, мобильный. Похож на тикток-тренд «сайт вместо любовного письма».">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#fde8ef; --bg2:#fff5f0; --card:#ffffff; --ink:#5a1633; --soft:#a5607a;
+  --rose:#e11d62; --rose2:#f0509a; --tint:#fdeaf1; --line:#f6cfdd; --yes:#16c75a;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg1:#2a0f1d; --bg2:#1d0b14; --card:#3a1628; --ink:#ffe3ee; --soft:#e0a0bb;
+    --rose:#ff4f8f; --rose2:#ff7ab3; --tint:#4b1d33; --line:#63304a; --yes:#22d36a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg1:#2a0f1d; --bg2:#1d0b14; --card:#3a1628; --ink:#ffe3ee; --soft:#e0a0bb;
+  --rose:#ff4f8f; --rose2:#ff7ab3; --tint:#4b1d33; --line:#63304a; --yes:#22d36a;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0; min-height:100%; display:grid; place-items:center; padding:20px;
+  font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color:var(--ink); background:linear-gradient(160deg,var(--bg1),var(--bg2)); overflow-x:hidden;
+}
+.card{
+  position:relative; width:min(420px,100%); background:var(--card); border-radius:28px;
+  padding:34px 26px 28px; text-align:center; box-shadow:0 18px 50px rgba(225,29,98,.16);
+  animation:pop .35s ease both;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.badge{
+  width:58px;height:58px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;
+  background:var(--tint);font-size:26px;
+}
+.badge.solid{background:var(--rose);color:#fff}
+h1{font-size:28px;line-height:1.15;margin:0 0 10px;font-weight:900;color:var(--rose)}
+p{margin:0 0 18px;color:var(--soft);font-size:16px;line-height:1.45}
+small{display:block;color:var(--soft);font-size:13px;margin-top:14px}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rose2);outline-offset:3px}
+.cta{
+  background:linear-gradient(90deg,var(--rose),var(--rose2));color:#fff;font-weight:800;
+  padding:14px 28px;border-radius:999px;font-size:17px;box-shadow:0 8px 20px rgba(225,29,98,.3);
+  transition:transform .15s;
+}
+.cta:active{transform:scale(.96)}
+.cta[disabled]{opacity:.5;cursor:not-allowed}
+a.cta{display:inline-block;text-decoration:none}
+.answers{position:relative;height:120px;display:flex;align-items:center;justify-content:center;gap:14px}
+#yes{
+  background:var(--yes);color:#fff;font-weight:900;border-radius:16px;padding:.7em 1.4em;
+  font-size:22px;transition:font-size .2s;box-shadow:0 8px 20px rgba(22,199,90,.35);
+}
+#no{
+  background:var(--tint);color:var(--rose);font-weight:800;border-radius:14px;padding:.8em 1.1em;
+  font-size:15px;transition:transform .22s cubic-bezier(.3,1.5,.5,1);white-space:nowrap;
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.opt{
+  background:var(--tint);border:2px solid transparent;border-radius:18px;padding:16px 8px;
+  font-weight:800;font-size:15px;display:flex;flex-direction:column;gap:6px;align-items:center;
+  transition:border-color .15s,transform .15s;
+}
+.opt span{font-size:28px}
+.opt:hover{border-color:var(--rose2)}
+.opt:active{transform:scale(.96)}
+input,select{
+  width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;margin-bottom:14px;
+  border:2px solid var(--line);background:var(--card);color:var(--ink);
+}
+.hearts{font-size:34px;letter-spacing:6px;margin-bottom:6px}
+.big{font-size:40px;font-weight:900;margin:0 0 8px;background:linear-gradient(90deg,#e11d62,#9b30ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ok{color:var(--yes)}
+.sum{text-align:left;background:var(--tint);border-radius:18px;padding:14px 16px;margin:0 0 16px}
+.sum div{padding:6px 0}
+.sum b{display:block;font-size:13px;color:var(--soft);font-weight:700}
+.fly{position:fixed;bottom:-40px;font-size:26px;pointer-events:none;animation:up 3.2s linear forwards;z-index:5}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.fly{display:none}#no{transition:none}}
+</style>
+</head>
+<body>
+<main class="card" id="card" aria-live="polite"></main>
+
+<script>
+// ✏️ Поменяй имя и текст под себя
+var NAME = 'Геля';
+var kinds = [['⛸️','Каток'],['🎬','Кино'],['🏠','Ко мне домой'],['🚶','Гулять']];
+var TG = 'Mohov_sakha';
+var state = {kind:'', when:'', place:''};
+var card = document.getElementById('card');
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function show(html, after){
+  card.style.animation='none'; void card.offsetWidth; card.style.animation='';
+  card.innerHTML = html;
+  if(after) after();
+}
+
+function intro(){
+  show('<div class="badge">✨</div><h1>Привет, '+esc(NAME)+'!</h1>'+
+    '<p>Я давно хотел тебе кое-что сказать… но немного стесняюсь.</p>'+
+    '<button class="cta" id="go">Что именно? →</button>',
+    function(){document.getElementById('go').onclick=ask});
+}
+
+var noLabels = ['Нет','Подумай ещё!','Точно?','Ну пожалуйста','Последний шанс!','Не-а, не выйдет','Она всё равно убежит'];
+function ask(){
+  var n = 0;
+  show('<div class="badge solid">♥</div><h1>Пойдёшь со мной на свидание?</h1>'+
+    '<p>Обещаю накормить тебя вкусным 🍪</p>'+
+    '<div class="answers" id="ans"><button id="yes">Да 💖</button><button id="no">Нет</button></div>'+
+    '<small id="hint"></small>',
+    function(){
+      var yes=document.getElementById('yes'), no=document.getElementById('no'), ans=document.getElementById('ans'), hint=document.getElementById('hint');
+      yes.onclick=yay;
+      function dodge(e){
+        if(e) e.preventDefault();
+        n++;
+        no.textContent = noLabels[Math.min(n,noLabels.length-1)];
+        yes.style.fontSize = Math.min(22+n*4,52)+'px';
+        var w=ans.clientWidth, h=ans.clientHeight;
+        var x=(Math.random()-.5)*(w*0.7), y=(Math.random()-.5)*(h*0.9);
+        no.style.transform='translate('+x+'px,'+y+'px)';
+        if(n>=3) hint.textContent='Эй, хватит строить из себя недотрогу 😏';
+      }
+      no.addEventListener('pointerenter',dodge);
+      no.addEventListener('pointerdown',dodge);
+      no.addEventListener('click',function(e){e.preventDefault()});
+    });
+}
+
+function yay(){
+  show('<div class="hearts">💗❤️💗</div><div class="big">УРААА!!!</div>'+
+    '<p>Ты сделала меня самым счастливым человеком! <br><b style="color:var(--rose)">Это свидание 🙌</b></p>'+
+    '<button class="cta" id="next">Дальше →</button>',
+    function(){document.getElementById('next').onclick=pickKind});
+  rain();
+}
+
+function rain(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var em=['💖','💗','💕','🌸','💘'];
+  for(var i=0;i<22;i++){
+    (function(i){setTimeout(function(){
+      var s=document.createElement('span'); s.className='fly'; s.textContent=em[i%em.length];
+      s.style.left=Math.random()*95+'vw'; s.style.animationDuration=(2.4+Math.random()*1.8)+'s';
+      document.body.appendChild(s); setTimeout(function(){s.remove()},4500);
+    },i*90)})(i);
+  }
+}
+
+function options(list,key,next,title,sub,icon){
+  show('<div class="badge">'+icon+'</div><h1>'+title+'</h1><p>'+sub+'</p><div class="grid">'+
+    list.map(function(o,i){return '<button class="opt" data-i="'+i+'"><span>'+o[0]+'</span>'+esc(o[1])+'</button>'}).join('')+'</div>',
+    function(){
+      card.querySelectorAll('.opt').forEach(function(b){
+        b.onclick=function(){state[key]=list[+b.dataset.i][0]+' '+list[+b.dataset.i][1]; next()};
+      });
+    });
+}
+function pickKind(){options(kinds,'kind',when,'Что будем делать?','Выбери, что тебе по душе','📅')}
+
+function when(){
+  show('<div class="badge">🗓️</div><h1>Когда встретимся?</h1>'+
+    '<p>Выбери день и время</p>'+
+    '<input id="d" type="date" aria-label="День">'+
+    '<input id="t" type="time" aria-label="Время">'+
+    '<button class="cta" id="send" style="width:100%" disabled>Дальше</button>',
+    function(){
+      var d=document.getElementById('d'), t=document.getElementById('t'), b=document.getElementById('send');
+      var n=new Date();
+      d.min=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+      function chk(){b.disabled=!(d.value&&t.value)}
+      d.oninput=chk; t.oninput=chk;
+      b.onclick=function(){
+        var dt=new Date(d.value+'T00:00:00');
+        state.when=dt.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})+' в '+t.value;
+        place();
+      };
+    });
+}
+
+var stations = {
+  'Московская линия':['Малиновка','Петровщина','Михалово','Грушевка','Институт культуры','Площадь Ленина','Октябрьская','Площадь Победы','Площадь Якуба Коласа','Академия наук','Парк Челюскинцев','Московская','Восток','Борисовский тракт','Уручье'],
+  'Автозаводская линия':['Каменная Горка','Кунцевщина','Спортивная','Пушкинская','Молодёжная','Фрунзенская','Немига','Купаловская','Первомайская','Пролетарская','Тракторный завод','Партизанская','Автозаводская','Могилёвская'],
+  'Зеленолужская линия':['Ковальская Слобода','Вокзальная','Площадь Франтишка Богушевича','Юбилейная площадь','Аэродромная','Немаршанский сад','Слуцкий гостинец']
+};
+
+function place(){
+  var opts='<option value="" disabled selected>Выбери место</option><optgroup label="Парковка"><option>🅿️ Автостоянка Автозаводская</option></optgroup>';
+  Object.keys(stations).forEach(function(k){
+    opts+='<optgroup label="'+k+'">'+stations[k].map(function(s){return '<option>🚇 '+s+'</option>'}).join('')+'</optgroup>';
+  });
+  show('<div class="badge">📍</div><h1>Где встретимся?</h1><p>Станция метро или автостоянка</p>'+
+    '<select id="pl" aria-label="Место встречи">'+opts+'</select>'+
+    '<button class="cta" id="send" style="width:100%" disabled>Дальше</button>',
+    function(){
+      var s=document.getElementById('pl'), b=document.getElementById('send');
+      s.onchange=function(){b.disabled=!s.value};
+      b.onclick=function(){state.place=s.value; done()};
+    });
+}
+
+function done(){
+  var text='Наше свидание 💕\n'+state.kind+'\n'+state.when+'\n📍 '+state.place;
+  show('<div class="badge" style="background:#dcf8e6;color:var(--yes)">✓</div><h1 class="ok">Отлично! 🎉</h1>'+
+    '<div class="sum"><div><b>Наше свидание</b>'+esc(state.kind)+'</div><div><b>Когда</b>'+esc(state.when)+'</div><div><b>Где</b>'+esc(state.place)+'</div></div>'+
+    '<p style="color:var(--ink);font-weight:700">Остался последний шаг: отправь мне свой выбор 💌</p>'+
+    '<a class="cta" target="_blank" rel="noopener" href="https://t.me/'+TG+'?text='+encodeURIComponent(text)+'">Отправить мне в Telegram</a><br><button id="cp" style="background:none;color:var(--soft);text-decoration:underline;margin-top:14px;font-weight:700">Скопировать текст</button><small id="msg">Не могу дождаться нашего свидания! 🥰</small>',
+    function(){
+      document.getElementById('cp').onclick=function(){
+        var m=document.getElementById('msg');
+        try{
+          navigator.clipboard.writeText(text).then(function(){m.textContent='Скопировано. Пришли мне это в сообщении 💌'},
+            function(){m.textContent='Не получилось скопировать. Сделай скриншот и пришли мне 💌'});
+        }catch(e){m.textContent='Не получилось скопировать. Сделай скриншот и пришли мне 💌'}
+      };
+    });
+  rain();
+}
+
+intro();
+</script>
+</body>
+</html>
